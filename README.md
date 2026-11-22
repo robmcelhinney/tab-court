@@ -12,6 +12,7 @@ This is an unsigned development build. Firefox removes temporary add-ons when yo
 
 ## How court works
 
+- **View tab** switches to the existing tab, even in another Firefox window. It doesn’t open a duplicate or count as a verdict.
 - **Keep** leaves the page open and dismisses that URL for that tab. If you navigate that tab to a different URL, it can be considered again.
 - **Close tab** closes it in Firefox. If you change your mind, use Firefox’s **History → Recently Closed Tabs**.
 - **Snooze until Saturday** hides the existing tab without closing or reloading it. It returns to the tab bar without taking focus at local midnight on the next Saturday while the extension is running. **In recess** lets you return it early. The first time a tab is hidden, Firefox may explain how hidden tabs work.

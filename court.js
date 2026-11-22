@@ -60,7 +60,7 @@ async function refresh(extra = false) {
   $("charge").textContent = docket ? `Charge: last visited ${ageOf(docket.lastAccessed, now)}.` :
     tab ? "That’s one tab dealt with today. The next case can wait." :
       "No unreviewed tabs are eligible. Active, pinned, playing, and hidden tabs are skipped.";
-  $("verdicts").hidden = !docket;
+  $("case-actions").hidden = !docket;
   $("next").hidden = !!docket || !tab;
   $("recess").hidden = recess.length === 0;
   $("snoozed").replaceChildren(...recess.map(entry => recessRow(entry, now)));
@@ -85,6 +85,20 @@ function recessRow({ tab, until }, now) {
   }));
   item.append(label, restore);
   return item;
+}
+
+async function viewTab() {
+  const shown = docket;
+  if (!shown) return;
+  const tab = await browser.tabs.get(shown.id).catch(() => null);
+  if (!tab || tab.hidden || tab.url !== shown.url) {
+    await refresh(true);
+    return "That tab changed. Review the docket again.";
+  }
+
+  const selected = await browser.tabs.update(tab.id, { active: true });
+  await browser.windows.update(selected.windowId, { focused: true });
+  window.close();
 }
 
 async function rule(verdict) {
@@ -142,6 +156,7 @@ async function update(action, focus = true) {
   }
 }
 
+$("view").addEventListener("click", () => update(viewTab, false));
 for (const verdict of ["keep", "close", "snooze"]) {
   $(verdict).addEventListener("click", () => update(() => rule(verdict)));
 }
