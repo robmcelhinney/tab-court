@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tab Court</title>
+  <link rel="stylesheet" href="court.css">
+  <script src="records.js" defer></script>
+  <script src="court.js" defer></script>
+</head>
+<body>
+  <header>
+    <img src="court.svg" width="42" height="42" alt="">
+    <div>
+      <p class="label">Firefox · Browser division</p>
+      <h1>Tab Court</h1>
+    </div>
+  </header>
+  <main>
+    <section aria-labelledby="case-heading">
+      <p class="label" id="case-label">Today’s docket</p>
+      <h2 id="case-heading" tabindex="-1">Calling the court to order…</h2>
+      <p id="site" hidden></p>
+      <p id="charge"></p>
+      <div id="verdicts" hidden>
+        <button type="button" id="keep">Keep</button>
+        <button type="button" id="close" class="stamp">Close tab</button>
+        <button type="button" id="snooze">Snooze until Saturday</button>
+      </div>
+      <button type="button" id="next" hidden>Hear another case</button>
+    </section>
+    <p id="notice" role="status"></p>
+    <section id="recess" aria-labelledby="recess-heading" hidden>
+      <h2 id="recess-heading">In recess</h2>
+      <p>Tabs return to the tab bar on Saturday without taking focus. You can end a snooze early.</p>
+      <ul id="snoozed"></ul>
+    </section>
+  </main>
+  <footer>No tab is closed without a verdict.</footer>
+</body>
+</html>

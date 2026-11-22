@@ -1,0 +1,51 @@
+:root {
+  color-scheme: light dark;
+  --paper: #fff8ea;
+  --ink: #2d211a;
+  --muted: #634e3e;
+  --rule: #ae9380;
+  --accent: #8e3929;
+  --stamp-ink: #fff5e3;
+  font: 14px/1.45 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #261f1a;
+    --ink: #fff1dc;
+    --muted: #d7baa3;
+    --rule: #9a7e68;
+    --accent: #ffad94;
+    --stamp-ink: #301b14;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { width: 360px; max-width: 100vw; margin: 0; padding: 18px 20px; }
+header { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 3px double var(--rule); }
+h1, h2 { font-family: Georgia, serif; line-height: 1.12; margin: 0; overflow-wrap: anywhere; }
+h1 { font-size: 30px; }
+h2 { font-size: 23px; }
+p { margin: 6px 0 0; }
+.label { margin: 0 0 3px; color: var(--accent); font-size: 10px; font-weight: 750; letter-spacing: .15em; text-transform: uppercase; }
+main { margin-block: 15px; }
+#site, #recess p, footer { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+#verdicts { display: flex; flex-wrap: wrap; gap: 7px; }
+#verdicts, #next { margin-top: 13px; }
+button { border: 1px solid var(--rule); border-radius: 5px; padding: 6px 10px; background: transparent; color: var(--ink); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); text-decoration: underline; }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: .65; cursor: wait; }
+.stamp { border-color: var(--accent); background: var(--accent); color: var(--stamp-ink); }
+#notice { color: var(--accent); font-size: 13px; font-weight: 650; }
+#notice:empty { margin: 0; }
+#recess { border-top: 1px solid var(--rule); margin-top: 14px; padding-top: 12px; }
+#snoozed { list-style: none; margin: 0; padding: 0; }
+#snoozed li { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; }
+#snoozed span { min-width: 0; overflow-wrap: anywhere; }
+#snoozed small { display: block; color: var(--muted); }
+#snoozed button { flex: none; }
+footer { border-top: 1px solid var(--rule); padding-top: 8px; }

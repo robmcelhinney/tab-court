@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Court",
+  "version": "1.0.0",
+  "description": "Put your oldest forgotten tab on trial. Keep it, close it, or snooze it until Saturday.",
+  "permissions": ["tabs", "sessions", "storage", "tabHide", "alarms"],
+  "background": { "scripts": ["records.js", "background.js"] },
+  "incognito": "not_allowed",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "tab-court@tab-court.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
+  "icons": { "48": "court.svg", "96": "court.svg" },
+  "action": {
+    "default_title": "Tab Court",
+    "default_icon": "court.svg",
+    "default_popup": "court.html"
+  }
+}
