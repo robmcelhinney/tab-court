@@ -10,7 +10,7 @@ A Firefox desktop extension that puts your least-recently visited tab on trial. 
 
 This is an unsigned development build. Firefox removes temporary add-ons when you quit; repeat step 2 to reload it. A persistent install in standard Firefox requires a Mozilla-signed build.
 
-If Tab Court is already loaded, click **Reload** next to it in `about:debugging#/runtime/this-firefox`.
+If Tab Court is already loaded, click **Reload** next to it in `about:debugging#/runtime/this-firefox` to pick up updates, including the fix for a popup that opens as a thin strip.
 
 ## How court works
 
