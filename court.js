@@ -3,6 +3,7 @@
 const $ = (id) => document.getElementById(id);
 const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
 const relativeTime = new Intl.RelativeTimeFormat(undefined, { numeric: "always" });
+const isPopup = browser.extension.getViews({ type: "popup" }).includes(window);
 let docket;
 let busy = false;
 
@@ -98,7 +99,7 @@ async function viewTab() {
 
   const selected = await browser.tabs.update(tab.id, { active: true });
   await browser.windows.update(selected.windowId, { focused: true });
-  window.close();
+  if (isPopup) window.close();
 }
 
 async function rule(verdict) {
@@ -161,4 +162,5 @@ for (const verdict of ["keep", "close", "snooze"]) {
   $(verdict).addEventListener("click", () => update(() => rule(verdict)));
 }
 $("next").addEventListener("click", () => update(() => refresh(true)));
+document.body.classList.toggle("new-tab", !isPopup);
 void update(() => refresh(), false);

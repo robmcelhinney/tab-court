@@ -14,6 +14,7 @@
     }
   },
   "icons": { "48": "court.svg", "96": "court.svg" },
+  "chrome_url_overrides": { "newtab": "court.html" },
   "action": {
     "default_title": "Tab Court",
     "default_icon": "court.svg",
