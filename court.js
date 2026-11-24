@@ -3,14 +3,8 @@
 const $ = (id) => document.getElementById(id);
 const dateFormat = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" });
 const relativeTime = new Intl.RelativeTimeFormat(undefined, { numeric: "always" });
-const isPopup = browser.extension.getViews({ type: "popup" }).includes(window);
 let docket;
 let busy = false;
-
-function eligible(tab) {
-  return !tab.active && !tab.pinned && !tab.audible && !tab.hidden && !tab.incognito &&
-    Number.isFinite(tab.lastAccessed) && /^https?:\/\//i.test(tab.url);
-}
 
 function ageOf(lastAccessed, now) {
   const minutes = Math.max(0, Math.floor((now - lastAccessed) / 60_000));
@@ -23,16 +17,6 @@ function ageOf(lastAccessed, now) {
 function nextSaturday(now) {
   const days = (6 - now.getDay() + 7) % 7 || 7;
   return new Date(now.getFullYear(), now.getMonth(), now.getDate() + days).getTime();
-}
-
-async function oldestCase(tabs) {
-  const candidates = tabs.filter(eligible).sort((a, b) => a.lastAccessed - b.lastAccessed);
-  for (const tab of candidates) {
-    const record = await getTabRecord(tab.id);
-    // A failed lookup is not an invitation to try an already dismissed tab.
-    if (record !== null && !(record?.keptUrl === tab.url)) return tab;
-  }
-  return null;
 }
 
 async function recessList(tabs) {
@@ -99,7 +83,7 @@ async function viewTab() {
 
   const selected = await browser.tabs.update(tab.id, { active: true });
   await browser.windows.update(selected.windowId, { focused: true });
-  if (isPopup) window.close();
+  window.close();
 }
 
 async function rule(verdict) {
@@ -162,5 +146,4 @@ for (const verdict of ["keep", "close", "snooze"]) {
   $(verdict).addEventListener("click", () => update(() => rule(verdict)));
 }
 $("next").addEventListener("click", () => update(() => refresh(true)));
-document.body.classList.toggle("new-tab", !isPopup);
 void update(() => refresh(), false);
