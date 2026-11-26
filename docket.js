@@ -14,3 +14,10 @@ async function oldestCase(tabs) {
   }
   return null;
 }
+
+async function pendingCase(tabs) {
+  const { pendingCase: pending } = await browser.storage.session.get("pendingCase");
+  if (!pending) return null;
+  const tab = tabs.find(candidate => candidate.id === pending.id && candidate.url === pending.url);
+  return tab && eligible({ ...tab, active: false }) ? { ...tab, pending: true } : null;
+}

@@ -14,11 +14,6 @@ function ageOf(lastAccessed, now) {
   return "less than a minute ago";
 }
 
-function nextSaturday(now) {
-  const days = (6 - now.getDay() + 7) % 7 || 7;
-  return new Date(now.getFullYear(), now.getMonth(), now.getDate() + days).getTime();
-}
-
 async function recessList(tabs) {
   const entries = await Promise.all(tabs.filter(tab => tab.hidden && !tab.incognito).map(async (tab) => {
     const record = await getTabRecord(tab.id);
@@ -34,15 +29,16 @@ async function refresh(extra = false) {
     browser.tabs.query({}), browser.storage.local.get("lastHearing"),
   ]);
   const heardToday = lastHearing === day;
-  const [tab, recess] = await Promise.all([oldestCase(tabs), recessList(tabs)]);
-  docket = extra || !heardToday ? tab : null;
+  const pending = await pendingCase(tabs);
+  const [tab, recess] = await Promise.all([pending || oldestCase(tabs), recessList(tabs)]);
+  docket = pending || extra || !heardToday ? tab : null;
 
   $("case-label").textContent = extra && heardToday && tab ? "Extra hearing" : "Today’s docket";
   $("case-heading").textContent = docket ? (docket.title || new URL(docket.url).hostname) :
     heardToday ? "Court adjourned" : "No cases on the docket";
   $("site").hidden = !docket;
   $("site").textContent = docket ? new URL(docket.url).hostname : "";
-  $("charge").textContent = docket ? `Charge: last visited ${ageOf(docket.lastAccessed, now)}.` :
+  $("charge").textContent = docket ? `Last visited ${ageOf(docket.lastAccessed, now)}.` :
     tab ? "That’s one tab dealt with today. The next case can wait." :
       "No unreviewed tabs are eligible. Active, pinned, playing, and hidden tabs are skipped.";
   $("case-actions").hidden = !docket;
@@ -81,45 +77,15 @@ async function viewTab() {
     return "That tab changed. Review the docket again.";
   }
 
+  await browser.storage.session.set({ pendingCase: { id: tab.id, url: tab.url } });
   const selected = await browser.tabs.update(tab.id, { active: true });
   await browser.windows.update(selected.windowId, { focused: true });
   window.close();
 }
 
 async function rule(verdict) {
-  const shown = docket;
-  if (!shown) return "";
-  const tab = await browser.tabs.get(shown.id).catch(() => null);
-  if (!tab || !eligible(tab) || tab.url !== shown.url || tab.lastAccessed !== shown.lastAccessed) {
-    await refresh(true);
-    return "That tab changed. Review the docket again.";
-  }
-
-  const now = new Date();
-  let notice;
-  if (verdict === "keep") {
-    await browser.sessions.setTabValue(tab.id, recordKey, { keptUrl: tab.url });
-    notice = "Case dismissed. This page stays open.";
-  } else if (verdict === "close") {
-    await browser.tabs.remove(tab.id);
-    notice = "Tab closed. You can undo it from Firefox’s History menu.";
-  } else {
-    const until = nextSaturday(now);
-    await browser.sessions.setTabValue(tab.id, recordKey, { until });
-    try {
-      const hidden = await browser.tabs.hide(tab.id);
-      if (!hidden.includes(tab.id)) {
-        await browser.sessions.removeTabValue(tab.id, recordKey);
-        return "Firefox can’t hide this tab right now. No verdict was recorded.";
-      }
-    } catch (error) {
-      await browser.sessions.removeTabValue(tab.id, recordKey).catch(() => {});
-      throw error;
-    }
-    notice = `In recess until ${dateFormat.format(until)}.`;
-  }
-
-  await browser.storage.local.set({ lastHearing: now.toDateString() });
+  if (!docket) return "";
+  const notice = await browser.runtime.sendMessage({ type: "verdict", tab: docket, verdict });
   await refresh();
   return notice;
 }

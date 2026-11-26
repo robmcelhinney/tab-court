@@ -12,10 +12,7 @@
 <body>
   <header>
     <img src="court.svg" width="42" height="42" alt="">
-    <div>
-      <p class="label">Firefox · Browser division</p>
-      <h1>Tab Court</h1>
-    </div>
+    <h1>Tab Court</h1>
   </header>
   <main>
     <section aria-labelledby="case-heading">
@@ -26,8 +23,9 @@
       <div id="case-actions" hidden>
         <button type="button" id="view">View tab</button>
         <button type="button" id="keep">Keep</button>
-        <button type="button" id="close" class="stamp">Close tab</button>
+        <button type="button" id="close" class="close">Close tab</button>
         <button type="button" id="snooze">Snooze until Saturday</button>
+        <p class="action-help">Keep dismisses this page until the tab navigates elsewhere. Snooze hides the tab until Saturday; you can bring it back early.</p>
       </div>
       <button type="button" id="next" hidden>Hear another case</button>
     </section>
