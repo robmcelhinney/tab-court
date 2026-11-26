@@ -1,6 +1,14 @@
 # Tab Court
 
-A Firefox desktop extension that puts your least-recently visited tab on trial. It reads Firefox’s existing tab timestamps, so it can hear a case on the day you install it.
+Tab Court is a Firefox desktop extension that puts your least-recently visited tab on trial. View it, then decide whether to keep it, close it, or snooze it until Saturday. The court hears one case a day by default, with an option to keep going.
+
+It uses Firefox’s existing tab timestamps, so it can hear a case on the day you install it. Your tab data stays on your device.
+
+## Screenshots
+
+The popup in light and dark mode, shown with example tab data:
+
+<img src="screenshots/light.png" alt="Tab Court showing a tab on trial in light mode" width="360"> <img src="screenshots/dark.png" alt="Tab Court adjourned with a snoozed tab in dark mode" width="360">
 
 ## Try it in Firefox 140 or newer
 
